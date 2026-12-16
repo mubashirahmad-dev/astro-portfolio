@@ -1,0 +1,35 @@
+---
+import { projects } from '../data/projects';
+---
+
+<div id="work" class="work-section">
+	<h2 class="section-title">My recent work</h2>
+	<p class="section-intro">
+		I recently worked on
+		{
+			projects.map((p, i) => (
+				<>
+					{' '}
+					<a href={p.link} class="text-link">
+						{p.title}
+					</a>
+					{i < projects.length - 1 ? ',' : '.'}
+				</>
+			))
+		}
+	</p>
+
+	<div class="projects-list">
+		{
+			projects.map((project) => (
+				<div class="project-card sketch-border-lg">
+					<h3 class="project-title">Project | {project.title}</h3>
+					<p class="project-desc">{project.description}</p>
+					<a href={project.link} class="view-project-link">
+						View project
+					</a>
+				</div>
+			))
+		}
+	</div>
+</div>

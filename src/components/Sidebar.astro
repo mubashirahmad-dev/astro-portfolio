@@ -1,0 +1,56 @@
+---
+import { profile } from '../data/profile';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string) {
+	if (href === '/') return currentPath === '/';
+	return currentPath.startsWith(href);
+}
+---
+
+<aside class="sidebar">
+	<a href="/">
+		<img src={profile.avatar} alt={profile.firstName} class="avatar" />
+	</a>
+
+	<nav class="sidebar-nav">
+		{
+			profile.nav.map((item) => (
+				<a href={item.href} class:list={['sidebar-link', { 'sidebar-link-active': isActive(item.href) }]}>
+					{item.label}
+				</a>
+			))
+		}
+	</nav>
+
+	<div class="sidebar-widgets">
+		<div class="widget">
+			<svg
+				class="widget-icon"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			>
+				<path d="M3 20h18"></path>
+				<path d="M5 20l6-10 3 5 2-3 3 8"></path>
+			</svg>
+			<p class="widget-text">
+				Off the Clock<br />
+				<a href="#" class="widget-value">🏔️ Hiking & Cooking</a>
+			</p>
+		</div>
+		<div class="widget">
+			<svg class="widget-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+				><path d="M3 17l5-5 4 4 8-9"></path><path d="M15 7h5v5"></path></svg
+			>
+			<p class="widget-text">
+				Now Working<br />
+				<a href="#" class="widget-value">📚 React Native</a>
+			</p>
+		</div>
+	</div>
+</aside>

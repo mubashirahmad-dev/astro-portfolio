@@ -1,0 +1,78 @@
+export const skills = [
+	'React',
+	'TypeScript',
+	'JavaScript',
+	'Next.js',
+	'Node.js',
+	'.NET',
+	'C#',
+	'AdonisJS',
+	'Express.js',
+	'Tailwind CSS',
+	'TanStack Query',
+	'Docker',
+	'PostgreSQL',
+	'MongoDB',
+	'MySQL',
+	'Redis',
+];
+
+export const skillGroups = [
+	{
+		category: 'Languages',
+		items: ['TypeScript', 'JavaScript', 'C#', 'Python', 'SQL', 'HTML', 'CSS', 'Sass'],
+	},
+	{
+		category: 'Frontend',
+		items: [
+			'React',
+			'Next.js',
+			'React Router',
+			'TanStack Query',
+			'React Hook Form',
+			'Zod',
+			'Tailwind CSS',
+			'PrimeReact',
+			'Shadcn UI',
+			'Ant Design',
+			'Material UI',
+			'Framer Motion',
+			'Redux Toolkit',
+			'Zustand',
+			'i18next',
+		],
+	},
+	{
+		category: 'Backend',
+		items: [
+			'.NET',
+			'ASP.NET Core',
+			'Node.js',
+			'Express.js',
+			'AdonisJS',
+			'REST APIs',
+			'Microservices',
+			'SignalR',
+			'Entity Framework Core',
+			'Prisma',
+			'Lucid ORM',
+			'Mongoose',
+		],
+	},
+	{
+		category: 'Databases',
+		items: ['PostgreSQL', 'SQL Server', 'MongoDB', 'MySQL', 'Redis', 'pgvector'],
+	},
+	{
+		category: 'API & Integrations',
+		items: ['Axios', 'OpenAPI', 'Hey API', 'OpenAPI-Qraft', 'Swagger', 'OAuth 2.0', 'JWT', 'Stripe'],
+	},
+	{
+		category: 'AI & RAG',
+		items: ['OpenAI', 'LM Studio', 'Ollama', 'Embeddings', 'Vector Search', 'RAG'],
+	},
+	{
+		category: 'Tools',
+		items: ['Vite', 'VS Code', 'Postman', 'Sentry', 'Prettier', 'Husky'],
+	},
+];

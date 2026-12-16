@@ -1,0 +1,56 @@
+---
+import Sidebar from '../components/Sidebar.astro';
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Layout title="Contact — Mubashir Ahmad">
+	<Sidebar />
+
+	<main class="main-col">
+		<PageHeader title="Contact" subtitle="Have a project in mind, or just want to say hi? Reach out below." />
+
+		<div class="contact-page-grid">
+			<form class="contact-form contact-form-page" id="contact-form-page">
+				<input type="text" name="name" placeholder="Your Name" required />
+				<input type="email" name="email" placeholder="Email Address" required />
+				<textarea name="message" placeholder="Tell me about your project" required></textarea>
+				<button type="submit" class="contact-submit">Send Message</button>
+			</form>
+
+			<div class="contact-success contact-success-page" id="contact-success-page">
+				<p class="contact-success-title">Got it, thanks! ✓</p>
+				<p class="contact-success-body">I'll write back soon — usually within a day or two.</p>
+			</div>
+
+			<div class="contact-side">
+				<div class="contact-side-item">
+					<h3 class="contact-side-label">Email</h3>
+					<a href="mailto:hello@Mubashir.dev" class="text-link">hello@Mubashir.dev</a>
+				</div>
+				<div class="contact-side-item">
+					<h3 class="contact-side-label">Based in</h3>
+					<p class="contact-side-text">The Netherlands</p>
+				</div>
+				<div class="contact-side-item">
+					<h3 class="contact-side-label">Response time</h3>
+					<p class="contact-side-text">Usually within a day or two</p>
+				</div>
+			</div>
+		</div>
+
+		<Footer />
+	</main>
+</Layout>
+
+<script>
+	const form = document.getElementById('contact-form-page') as HTMLFormElement | null;
+	const success = document.getElementById('contact-success-page');
+
+	form?.addEventListener('submit', (e) => {
+		e.preventDefault();
+		form.hidden = true;
+		success?.classList.add('visible');
+	});
+</script>

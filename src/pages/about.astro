@@ -1,0 +1,73 @@
+---
+import Sidebar from '../components/Sidebar.astro';
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { skillGroups } from '../data/skills';
+import { experience } from '../data/experience';
+import { profile } from '../data/profile';
+---
+
+<Layout title="About Me — Mubashir Ahmad">
+	<Sidebar />
+
+	<main class="main-col">
+		<PageHeader title="About me" subtitle="A bit more about who I am and what I do." />
+
+		<div class="bio-block">
+			<p>
+				{profile.aboutMeFull}
+			</p>
+		</div>
+
+		<!-- <div class="bio-block">
+			<p>
+				I care about writing code that's clean and maintainable, not just code that works. I like projects where I can
+				own the whole stack — from database schema to the pixels on screen — because that's where I learn the most about
+				how the pieces fit together.
+			</p>
+		</div> -->
+
+		<div class="divider"></div>
+
+		<div class="section-block">
+			<h2 class="section-title">Skills</h2>
+			<div class="skills-groups">
+				{
+					skillGroups.map((group) => (
+						<div class="skills-group">
+							<h3 class="skills-group-title">{group.category}</h3>
+							<div class="skills-tags">
+								{group.items.map((item) => (
+									<span class="skill-tag">{item}</span>
+								))}
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="divider"></div>
+
+		<div class="section-block">
+			<h2 class="section-title">Experience</h2>
+			<div class="timeline">
+				{
+					experience.map((item) => (
+						<div class="timeline-item">
+							<div class="timeline-header">
+								<h3 class="timeline-role">{item.role}</h3>
+								<span class="timeline-period">{item.period}</span>
+							</div>
+							<p class="timeline-org">{item.org}</p>
+							<p class="timeline-desc">{item.description}</p>
+						</div>
+					))
+				}
+			</div>
+		</div>
+
+		<Footer />
+	</main>
+</Layout>

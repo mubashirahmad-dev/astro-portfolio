@@ -1,0 +1,8 @@
+---
+const skills = ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'GraphQL', 'Astro', 'Docker', 'Tailwind CSS'];
+---
+
+<div class="skills-row">
+	<span class="sketch-font skills-label">toolbox —</span>
+	{skills.map((skill) => <span class="skill-chip sketch-border-sm">{skill}</span>)}
+</div>

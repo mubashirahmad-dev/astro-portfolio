@@ -1,0 +1,44 @@
+---
+import Sidebar from '../components/Sidebar.astro';
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { projects } from '../data/projects';
+---
+
+<Layout title="My Work — Mubashir Ahmad">
+	<Sidebar />
+
+	<main class="main-col">
+		<PageHeader title="My work" subtitle="Projects I've built, and what they taught me along the way." />
+
+		<div class="projects-list-detailed">
+			{
+				projects.map((project) => (
+					<div class="project-card-detailed">
+						<div class="project-card-top">
+							<h2 class="project-title">Project | {project.title}</h2>
+							<a href={project.link} class="view-project-link">
+								View project
+							</a>
+						</div>
+						<p class="project-desc">{project.description}</p>
+
+						<div class="project-stack">
+							{project.stack.map((tech) => (
+								<span class="skill-tag skill-tag-sm">{tech}</span>
+							))}
+						</div>
+
+						<div class="project-learnings">
+							<h4 class="project-learnings-title">What I learned</h4>
+							<p class="project-learnings-text">{project.learnings}</p>
+						</div>
+					</div>
+				))
+			}
+		</div>
+
+		<Footer />
+	</main>
+</Layout>

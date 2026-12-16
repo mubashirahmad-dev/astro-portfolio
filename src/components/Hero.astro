@@ -1,0 +1,42 @@
+---
+import { profile } from '../data/profile';
+---
+
+<div class="hero-block">
+	<h1 class="hero-name">
+		{profile.firstName}
+		<span class="sketch-font accent">{profile.lastName}</span>
+	</h1>
+	<p class="hero-title">{profile.title}</p>
+</div>
+
+<div class="bio-block">
+	<p>
+		{profile.aboutMe}
+	</p>
+</div>
+
+<div class="stats-row">
+	{
+		profile.stats.map((stat) => (
+			<div class="stat-badge sketch-border-sm">
+				<span class="stat-icon">
+					{stat.icon === 'github' && '🐈'}
+					{stat.icon === 'rocket' && '🚀'}
+					{stat.icon === 'pencil' && '✏️'}
+				</span>
+				<span>{stat.label}</span>
+			</div>
+		))
+	}
+</div>
+
+<div class="bio-block">
+	<p>
+		I currently work as a <strong>Full Stack Developer</strong> at
+		<a href="#" class="text-link">Fellow Health Partners</a>, where I build enterprise healthcare software that
+		streamlines medical billing workflows. Outside of work, I'm passionate about learning new technologies, building
+		side projects, and exploring modern software architecture—from AI-powered applications to scalable backend systems.
+		I'm always looking for opportunities to solve challenging problems and build products that make an impact.
+	</p>
+</div>

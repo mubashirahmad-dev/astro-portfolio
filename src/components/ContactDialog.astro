@@ -1,0 +1,49 @@
+---
+
+---
+
+<dialog id="contactDialog" class="sketch-border contact-dialog">
+	<div class="dialog-header">
+		<h2 class="sketch-font dialog-title">Say Hello</h2>
+		<button
+			type="button"
+			onclick="document.getElementById('contactDialog').close()"
+			class="dialog-close"
+			aria-label="Close"
+		>
+			&times;
+		</button>
+	</div>
+
+	<form class="contact-form" id="contact-form">
+		<input type="text" name="name" placeholder="Your Name" required />
+		<input type="email" name="email" placeholder="Email Address" required />
+		<textarea name="message" placeholder="Tell me about your project" required></textarea>
+		<button type="submit" class="contact-submit">Send Message</button>
+	</form>
+
+	<div class="contact-success" id="contact-success">
+		<p class="sketch-font contact-success-title">Got it, thanks! ✓</p>
+		<p class="contact-success-body">I'll write back soon — usually within a day or two.</p>
+	</div>
+</dialog>
+
+<script>
+	const dialog = document.getElementById('contactDialog') as HTMLDialogElement | null;
+	const form = document.getElementById('contact-form') as HTMLFormElement | null;
+	const success = document.getElementById('contact-success');
+
+	form?.addEventListener('submit', (e) => {
+		e.preventDefault();
+		form.hidden = true;
+		success?.classList.add('visible');
+	});
+
+	dialog?.addEventListener('close', () => {
+		window.setTimeout(() => {
+			form?.reset();
+			if (form) form.hidden = false;
+			success?.classList.remove('visible');
+		}, 200);
+	});
+</script>

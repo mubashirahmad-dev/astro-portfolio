@@ -1,0 +1,52 @@
+{
+	"singleQuote": true,
+	"trailingComma": "es5",
+	"bracketSpacing": true,
+	"printWidth": 120,
+	"semi": true,
+	"tabWidth": 2,
+	"useTabs": true,
+	"plugins": ["prettier-plugin-astro", "@ianvs/prettier-plugin-sort-imports", "prettier-plugin-tailwindcss"],
+	"importOrder": [
+		"^(react)",
+		"^@?\\w",
+		"",
+		"^~\\/([\\w-\\.]+)$",
+		"^~\\/([\\w-]+\\/)+(context)($|\\/)",
+		"^~\\/([\\w-]+\\/)+(components)($|\\/)",
+		"",
+		"^@\\/([\\w+-]+\\/)+(hooks)($|\\/)",
+		"^@\\/([\\w+-]+\\/)+(api)($|\\/)",
+		"^@\\/([\\w+-]+\\/)+(utils)($|\\/)",
+		"",
+		"^@\\/([\\w+-]+\\/)+(data)($|\\/)",
+		"^@\\/([\\w+-]+\\/)+(constants)($|\\/)",
+		"",
+		"^\\.\\.(?!/?$)",
+		"^\\.\\./?$",
+		"^\\./(?=.*/)(?!/?$)",
+		"^\\.(?!/?$)",
+		"^\\./?$",
+		"",
+		"^.",
+		"^.+\\.?(css)$"
+	],
+	"tailwindAttributes": [
+		"inputClassName",
+		"iconClassName",
+		"buttonClassName",
+		"loadingClassName",
+		"imageClassName",
+		"mediaClassName",
+		"textClassName"
+	],
+	"tailwindFunctions": ["clsx"],
+	"overrides": [
+		{
+			"files": "*.astro",
+			"options": {
+				"parser": "astro"
+			}
+		}
+	]
+}
